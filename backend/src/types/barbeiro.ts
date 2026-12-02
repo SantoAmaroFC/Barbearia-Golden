@@ -1,11 +1,31 @@
-export interface CreateBarbeiro {
+export interface Barbeiro {
+    id: string
     nome: string
-    telefone: string | null
-    especialidade: string | null
-    disponivel: boolean
+    email: string
+    senha: string
+    telefone?: string | null
+    especialidade?: string | null
+    ativo?: boolean
+    criado_em?: Date | string
 }
 
-export type UpdateBarbeiro = Partial<CreateBarbeiro>
-export interface Barbeiro extends CreateBarbeiro {
-    id: string
+export interface CreateBarbeiro {
+    nome: string
+    email: string
+    senha: string
+    telefone?: string | null
+    especialidade?: string | null
+    ativo?: boolean
 }
+
+export interface UpdateBarbeiro {
+    nome?: string
+    email?: string
+    senha?: string
+    telefone?: string | null
+    especialidade?: string | null
+    ativo?: boolean
+}
+
+// alias usado em alguns arquivos legados
+export type CriarBarbeiro = CreateBarbeiro

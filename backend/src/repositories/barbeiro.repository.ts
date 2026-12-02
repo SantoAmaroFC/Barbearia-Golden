@@ -1,5 +1,5 @@
 import { db } from '../database/knex.js'
-import type { CreateBarbeiro, UpdateBarbeiro } from '../types/barbeiro.js'
+import type { Barbeiro, CreateBarbeiro, UpdateBarbeiro } from '../types/barbeiro.js'
 
 class BarbeiroRepository {
     async create(dados: CreateBarbeiro) {
@@ -13,6 +13,11 @@ class BarbeiroRepository {
 
     async getById(id: string) {
         const [registro] = await db('barbeiros').where({ id }).select('*')
+        return registro
+    }
+
+    async getByEmail(email: string): Promise<Barbeiro | undefined> {
+        const [registro] = await db('barbeiros').where({ email }).select('*')
         return registro
     }
 

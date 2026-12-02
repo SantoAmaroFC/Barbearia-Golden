@@ -14,13 +14,19 @@ import { pagamentosRouter } from './routes/pagamentos.route.js'
 import { comodidadesRouter } from './routes/comodidades.route.js'
 import { barbeariaRouter } from './routes/barbearia.route.js'
 import { eventlogsRouter } from './routes/eventlogs.route.js'
+import { authRouter } from './routes/auth.route.js'
 
 const app = express()
-const port = 3000
+const port = Number(process.env.PORT) || 3000
 
 app.use(cors())
 app.use(express.json())
 
+app.get('/', (_req, res) => {
+    res.json({ message: 'API Barbearia Brilho Premium funcionando!' })
+})
+
+app.use('/auth', authRouter)
 app.use('/clientes', clientesRouter)
 app.use('/barbeiros', barbeirosRouter)
 app.use('/servicos', servicosRouter)
