@@ -1,7 +1,10 @@
 
-import { MdAddCircleOutline } from "react-icons/md";
+import { MdAddCircleOutline, MdLogin } from "react-icons/md";
 import Button from "../../components/Button";
 import { GiRazor } from "react-icons/gi";
+
+// Endereço do front-end da barbearia (login/cadastro). Em produção, defina VITE_APP_URL no .env
+const APP_URL = import.meta.env.VITE_APP_URL ?? "http://localhost:5174";
 
 export default function Navbar() {
   return (
@@ -18,7 +21,11 @@ export default function Navbar() {
           <li><a href="#contato" className="text-xs text-[#e8e0d2] transition hover:text-[#c9a45c] md:text-sm">Contato</a></li>
         </ul>
       </nav>
-      <Button text="Agendar horário" backgroundColor="bg-[#c9a45c]" textColor="text-[#171510]" fontSize="text-sm" link="#contato" />
+      <div className="flex items-center gap-3">
+        <Button text="Login" textColor="text-[#c9a45c]" fontSize="text-sm" link={`${APP_URL}/login`} isBorder border="border border-[#c9a45c]" />
+        <Button text="Cadastro" backgroundColor="bg-[#c9a45c]" textColor="text-[#171510]" fontSize="text-sm" link={`${APP_URL}/cadastro`} />
+      </div>
+      <a href={`${APP_URL}/login`} aria-label="Login" className="ml-2 rounded-full border border-[#c9a45c] p-2 md:hidden"><MdLogin color="#c9a45c" size={18} /></a>
       <a href="#contato" aria-label="Agendar horário" className="ml-2 rounded-full bg-[#c9a45c] p-2 md:hidden"><MdAddCircleOutline color="#171510" size={18} /></a>
     </header>
   );
