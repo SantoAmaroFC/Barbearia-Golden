@@ -23,7 +23,7 @@ app.use(cors())
 app.use(express.json())
 
 app.get('/', (_req, res) => {
-    res.json({ message: 'API Barbearia Brilho Premium funcionando!' })
+    res.json({ message: 'API Barbearia Golden funcionando!' })
 })
 
 app.use('/auth', authRouter)

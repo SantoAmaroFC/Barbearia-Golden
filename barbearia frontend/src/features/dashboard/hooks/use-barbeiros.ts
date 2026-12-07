@@ -11,5 +11,7 @@ export function useBarbeiros() {
       const response = await api.get<Barbeiro[]>("/barbeiros");
       return response.data;
     },
+    staleTime: 60_000,
+    gcTime: 5 * 60_000,
   });
 }
