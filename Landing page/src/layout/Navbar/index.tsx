@@ -22,10 +22,10 @@ export default function Navbar() {
         </ul>
       </nav>
       <div className="flex items-center gap-3">
-        <Button text="Login" textColor="text-[#c9a45c]" fontSize="text-sm" link={`${APP_URL}/login`} isBorder border="border border-[#c9a45c]" />
-        <Button text="Cadastro" backgroundColor="bg-[#c9a45c]" textColor="text-[#171510]" fontSize="text-sm" link={`${APP_URL}/cadastro`} />
+        <Button text="Login" textColor="text-[#c9a45c]" fontSize="text-sm" link={`${APP_URL}/login?tipo=cliente`} isBorder border="border border-[#c9a45c]" />
+        <Button text="Cadastro" backgroundColor="bg-[#c9a45c]" textColor="text-[#171510]" fontSize="text-sm" link={`${APP_URL}/cadastro?tipo=cliente`} />
       </div>
-      <a href={`${APP_URL}/login`} aria-label="Login" className="ml-2 rounded-full border border-[#c9a45c] p-2 md:hidden"><MdLogin color="#c9a45c" size={18} /></a>
+      <a href={`${APP_URL}/login?tipo=cliente`} aria-label="Login" className="ml-2 rounded-full border border-[#c9a45c] p-2 md:hidden"><MdLogin color="#c9a45c" size={18} /></a>
       <a href="#contato" aria-label="Agendar horário" className="ml-2 rounded-full bg-[#c9a45c] p-2 md:hidden"><MdAddCircleOutline color="#171510" size={18} /></a>
     </header>
   );
