@@ -9,7 +9,7 @@ export function useRegister() {
   return useMutation({
     mutationFn: registerBarber,
     onSuccess: () => {
-      navigate("/login", { state: { registered: true } });
+      navigate("/login?tipo=barbeiro", { state: { registered: true } });
     },
   });
 }

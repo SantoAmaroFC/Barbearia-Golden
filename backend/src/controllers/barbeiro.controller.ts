@@ -7,8 +7,14 @@ class BarbeiroController {
         try {
             const registro = await barbeiroService.create(req.body)
             return res.status(201).json(registro)
-        } catch (error) {
+        } catch (error: any) {
             console.error(error)
+
+            // 23505 = violação de UNIQUE no Postgres (e-mail já cadastrado)
+            if (error?.code === '23505') {
+                return res.status(409).json({ message: 'E-mail já cadastrado' })
+            }
+
             return res.status(500).json({ message: 'Erro ao cadastrar registro' })
         }
     }
@@ -20,6 +26,17 @@ class BarbeiroController {
         } catch (error) {
             console.error(error)
             return res.status(500).json({ message: 'Erro ao listar registros' })
+        }
+    }
+
+    // Só barbeiros ativos, com os dados que o cliente pode ver (id, nome, especialidade)
+    async getDisponiveis(_req: Request, res: Response) {
+        try {
+            const registros = await barbeiroService.getDisponiveis()
+            return res.status(200).json(registros)
+        } catch (error) {
+            console.error(error)
+            return res.status(500).json({ message: 'Erro ao listar barbeiros disponíveis' })
         }
     }
 

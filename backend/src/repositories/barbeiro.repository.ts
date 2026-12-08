@@ -11,6 +11,14 @@ class BarbeiroRepository {
         return db('barbeiros').select('*').orderBy('id', 'asc')
     }
 
+    // Só barbeiros ativos e só o que o cliente precisa ver (sem e-mail, telefone ou senha)
+    async getDisponiveis() {
+        return db('barbeiros')
+            .where({ ativo: true })
+            .select('id', 'nome', 'especialidade')
+            .orderBy('nome', 'asc')
+    }
+
     async getById(id: string) {
         const [registro] = await db('barbeiros').where({ id }).select('*')
         return registro

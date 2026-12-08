@@ -7,8 +7,14 @@ class ClienteController {
         try {
             const registro = await clienteService.create(req.body)
             return res.status(201).json(registro)
-        } catch (error) {
+        } catch (error: any) {
             console.error(error)
+
+            // 23505 = violação de UNIQUE no Postgres (e-mail já cadastrado)
+            if (error?.code === '23505') {
+                return res.status(409).json({ message: 'E-mail já cadastrado' })
+            }
+
             return res.status(500).json({ message: 'Erro ao cadastrar registro' })
         }
     }

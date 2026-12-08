@@ -1,41 +1,16 @@
-import { useNavigate } from "react-router-dom";
-import { GiRazor } from "react-icons/gi";
-import { MdLogout } from "react-icons/md";
-
+import AppHeader from "../../../components/AppHeader";
 import { useAuth } from "../../auth";
 import { useBarbeiros } from "../hooks/use-barbeiros";
 
 export default function DashboardPage() {
-  const { session, signOut } = useAuth();
-  const navigate = useNavigate();
+  const { session } = useAuth();
   const { data: barbeiros, isLoading, isError } = useBarbeiros();
 
   const ativos = barbeiros?.filter((barbeiro) => barbeiro.ativo).length ?? 0;
 
-  function handleSignOut() {
-    signOut();
-    navigate("/login");
-  }
-
   return (
     <div className="min-h-screen">
-      <header className="flex items-center justify-between border-b border-border-soft px-5 py-5 md:px-20">
-        <div className="flex items-center gap-2">
-          <GiRazor size={28} color="#c9a45c" />
-          <span className="font-display text-lg font-extrabold tracking-[0.12em] text-cream">
-            BARBEARIA <span className="text-gold">GOLDEN</span>
-          </span>
-        </div>
-
-        <button
-          type="button"
-          onClick={handleSignOut}
-          className="flex cursor-pointer items-center gap-2 rounded-full border border-border-soft px-4 py-2 text-sm text-cream transition hover:border-gold hover:text-gold"
-        >
-          <MdLogout size={18} />
-          Sair
-        </button>
-      </header>
+      <AppHeader />
 
       <main className="px-5 py-10 md:px-20">
         <h2 className="text-3xl font-bold text-cream">

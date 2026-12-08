@@ -25,6 +25,10 @@ class BarbeiroService {
         return barbeiroRepository.getAll()
     }
 
+    async getDisponiveis() {
+        return barbeiroRepository.getDisponiveis()
+    }
+
     async getById(id: string) {
         return barbeiroRepository.getById(id)
     }

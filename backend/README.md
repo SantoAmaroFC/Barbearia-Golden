@@ -29,6 +29,21 @@ Todas as entidades possuem CRUD:
 
 Recursos: clientes, barbeiros, servicos, agendamentos, planos, assinaturas, marketing, avaliacoes, alimentos, entretenimentos, pagamentos, comodidades, barbearia e eventlogs.
 
+## Login de barbeiros e clientes
+
+Rode uma vez `db/migracao-clientes.sql` no banco (adiciona a senha do cliente e cadastra o plano de R$ 50/mês e os serviços de exemplo).
+
+| Rota | Quem usa | Acesso |
+|---|---|---|
+| `POST /barbeiros` | cadastro do barbeiro | aberta |
+| `POST /clientes` | cadastro do cliente | aberta |
+| `POST /auth/login` | login do barbeiro | aberta |
+| `POST /auth/cliente/login` | login do cliente | aberta |
+| `GET /barbeiros/disponiveis` | barbeiros ativos (id, nome, especialidade) | token de cliente ou barbeiro |
+| demais rotas de `/barbeiros` e `/clientes` | gestão | token de barbeiro |
+
+Os logins devolvem `{ nome, email, token, tipo }`, onde `tipo` é `"barbeiro"` ou `"cliente"`. Token de cliente recebe 403 nas rotas de barbeiro. A senha nunca é devolvida pela API.
+
 ## Observações
 
 - O banco precisa ter as 14 tabelas criadas previamente, com UUID como chave primária e nomes/colunas iguais aos SQL definidos para o projeto.

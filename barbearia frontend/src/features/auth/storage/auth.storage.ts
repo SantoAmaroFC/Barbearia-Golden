@@ -1,4 +1,4 @@
-import type { Session } from "../types/auth.types";
+import type { AccountType, Session } from "../types/auth.types";
 
 const SESSION_KEY = "barbearia-golden.session";
 
@@ -10,7 +10,12 @@ export function readSession(): Session | null {
   }
 
   try {
-    return JSON.parse(saved) as Session;
+    const session = JSON.parse(saved) as Omit<Session, "tipo"> & {
+      tipo?: AccountType;
+    };
+
+    // Sessões antigas (só existia barbeiro) não tinham o campo "tipo"
+    return { ...session, tipo: session.tipo ?? "barbeiro" };
   } catch {
     clearSession();
     return null;
